@@ -18,6 +18,8 @@ def flatten(card: dict[str, str]) -> str:
     line = f"{card['dish']}: {card['trick']} \u2014 {card['payoff']}."
     assert 1 <= len(line) <= 200, len(line)
     # Coordinator revision: trick stays doable, payoff stays last.
+    # Dish first, so a reader knows whose soup this is before the trick.
+    assert line.startswith("Mom's chicken soup:")
     assert "one second shy of burnt" in line
     assert line.endswith("hug you can eat.")
     return line
